@@ -27,11 +27,11 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
 
     implementation group: 'org.jetbrains', name: 'intellij-fernflower', version: '1.2.1.16'
-    implementation group: 'net.fabricmc', name: 'fabric-loader', version: '0.16.12'
+    implementation group: 'net.fabricmc', name: 'fabric-loader', version: '0.17.2'
     compileOnly(files("D:\\proj\\hanana_app\\build\\libs\\hanana_app-1.0-SNAPSHOT-all.jar"))
 
 //mixin requirements:
-    implementation("net.fabricmc:sponge-mixin:0.15.5+mixin.0.8.7"){
+    implementation("net.fabricmc:sponge-mixin:0.16.4+mixin.0.8.7"){
         exclude module: 'launchwrapper'
         exclude module: 'guava'
     }
@@ -39,6 +39,7 @@ dependencies {
     implementation 'net.fabricmc:tiny-mappings-parser:0.3.0+build.17'
     implementation 'net.fabricmc:tiny-remapper:0.8.2'
     implementation 'net.fabricmc:access-widener:2.1.0'
+    implementation 'org.apache.logging.log4j:log4j-slf4j2-impl:3.0.0-beta2'
 
     implementation 'org.ow2.sat4j:org.ow2.sat4j.core:2.3.6'
     implementation 'org.ow2.sat4j:org.ow2.sat4j.pb:2.3.6'
@@ -71,7 +72,7 @@ publishing {
 
             groupId = project.group  // 修改为您的组织 ID
             artifactId = 'neoloader'  // 修改为您的项目名称
-            version = "1.1.1"  // 修改为您的版本号
+            version = "1.1.4"  // 修改为您的版本号
 
             // 这里可以添加其他信息，例如 POM 文件中的描述信息
             pom {

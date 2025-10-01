@@ -4,13 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9c6ef65e-d8b5-4d9c-828e-c077dcac77dc" name="更改" comment="fabric0.14.9">
+    <list default="true" id="9c6ef65e-d8b5-4d9c-828e-c077dcac77dc" name="更改" comment="fabric0.16.12">
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/eu/hanana/reimu/hnn/neoloader/core/MainPatch.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/eu/hanana/reimu/hnn/neoloader/core/MainPatch.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/eu/hanana/reimu/hnn/neoloader/core/Provider.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/eu/hanana/reimu/hnn/neoloader/core/Provider.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/eu/hanana/reimu/hnn/neoloader/core/RunPatch.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/eu/hanana/reimu/hnn/neoloader/core/RunPatch.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,7 +57,19 @@
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="hanana-neoloader" type="f1a62948:ProjectNode" />
                 <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="publishing" type="c8890929:TasksNode$1" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="hanana-neoloader" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
                 <item name="shadow" type="c8890929:TasksNode$1" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="hanana-neoloader" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="verification" type="c8890929:TasksNode$1" />
               </path>
             </expand>
             <select />
@@ -99,11 +109,14 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_ADD_EXTERNAL_FILES": "true",
-    "Gradle.hanana-neoloader [:org.eu.hanana.reimu.hnn.neoloader.Main.main()].executor": "JRebel Debug",
+    "Gradle.hanana-neoloader [:org.eu.hanana.reimu.hnn.neoloader.Main.main()].executor": "Debug",
     "Gradle.hanana-neoloader [build].executor": "Run",
     "Gradle.hanana-neoloader [copyDependencies].executor": "Run",
     "Gradle.hanana-neoloader [jar].executor": "Run",
+    "Gradle.hanana-neoloader [publishAllPublicationsToMavenRepository].executor": "Run",
+    "Gradle.hanana-neoloader [publish].executor": "Run",
     "Gradle.hanana-neoloader [shadowJar].executor": "Run",
+    "Gradle.下载源代码.executor": "Run",
     "Gradle.构建 hanana-neoloader.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -113,7 +126,8 @@
     "project.structure.last.edited": "项目",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle"
+    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
+    "应用程序.Main.executor": "Vaadin.HotswapAgentExecutor"
   }
 }]]></component>
   <component name="RebelAgentSelection">
@@ -124,7 +138,13 @@
       <recent name="org.eu.hanana.reimu.hnn.neoloader.core" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.hanana-neoloader [copyDependencies]">
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="git rebase -i HEAD~N" />
+      <command value="git reset --soft HEAD~1" />
+    </option>
+  </component>
+  <component name="RunManager" selected="应用程序.Main">
     <configuration name="hanana-neoloader [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -169,7 +189,7 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="hanana-neoloader [jar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="hanana-neoloader [publishAllPublicationsToMavenRepository]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -180,7 +200,35 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value="jar" />
+            <option value="publishAllPublicationsToMavenRepository" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="hanana-neoloader [publish]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="env">
+          <map>
+            <entry key="TOKEN" value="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" />
+            <entry key="USERNAME" value="fhyjs" />
+          </map>
+        </option>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="publish" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -216,15 +264,17 @@
     <list>
       <item itemvalue="Gradle.hanana-neoloader [build]" />
       <item itemvalue="Gradle.hanana-neoloader [copyDependencies]" />
-      <item itemvalue="Gradle.hanana-neoloader [jar]" />
+      <item itemvalue="Gradle.hanana-neoloader [publishAllPublicationsToMavenRepository]" />
+      <item itemvalue="Gradle.hanana-neoloader [publish]" />
       <item itemvalue="Gradle.hanana-neoloader [shadowJar]" />
       <item itemvalue="应用程序.Main" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.hanana-neoloader [publish]" />
         <item itemvalue="Gradle.hanana-neoloader [copyDependencies]" />
-        <item itemvalue="Gradle.hanana-neoloader [jar]" />
         <item itemvalue="Gradle.hanana-neoloader [build]" />
+        <item itemvalue="Gradle.hanana-neoloader [publishAllPublicationsToMavenRepository]" />
         <item itemvalue="Gradle.hanana-neoloader [shadowJar]" />
       </list>
     </recent_temporary>
@@ -246,7 +296,55 @@
       <option name="project" value="LOCAL" />
       <updated>1726989510641</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="fabric0.16.9">
+      <option name="closed" value="true" />
+      <created>1733027160814</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1733027160814</updated>
+    </task>
+    <task id="LOCAL-00003" summary="fabric0.16.12">
+      <option name="closed" value="true" />
+      <created>1743679224009</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1743679224009</updated>
+    </task>
+    <task id="LOCAL-00004" summary="fabric0.16.12">
+      <option name="closed" value="true" />
+      <created>1743685213298</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1743685213298</updated>
+    </task>
+    <task id="LOCAL-00005" summary="fabric0.16.12">
+      <option name="closed" value="true" />
+      <created>1743730439202</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1743730439202</updated>
+    </task>
+    <task id="LOCAL-00006" summary="fabric0.16.12">
+      <option name="closed" value="true" />
+      <created>1743730604691</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1743730604691</updated>
+    </task>
+    <task id="LOCAL-00007" summary="fabric0.16.12">
+      <option name="closed" value="true" />
+      <created>1743730867748</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1743730867748</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -263,6 +361,29 @@
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="fabric0.14.9" />
-    <option name="LAST_COMMIT_MESSAGE" value="fabric0.14.9" />
+    <MESSAGE value="fabric0.16.9" />
+    <MESSAGE value="fabric0.16.12" />
+    <option name="LAST_COMMIT_MESSAGE" value="fabric0.16.12" />
+  </component>
+  <component name="com.vaadin.designer2.intellij.settings.SizePresetsSettingsComponent">
+    <option name="sizePresets">
+      <list>
+        <SizePreset>
+          <option name="caption" value="Phone" />
+          <option name="height" value="568" />
+          <option name="width" value="320" />
+        </SizePreset>
+        <SizePreset>
+          <option name="caption" value="Tablet" />
+          <option name="height" value="1024" />
+          <option name="width" value="768" />
+        </SizePreset>
+        <SizePreset>
+          <option name="caption" value="Desktop" />
+          <option name="height" value="900" />
+          <option name="width" value="1440" />
+        </SizePreset>
+      </list>
+    </option>
   </component>
 </project>

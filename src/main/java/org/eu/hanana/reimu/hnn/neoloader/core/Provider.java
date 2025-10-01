@@ -7,16 +7,12 @@ import net.fabricmc.loader.impl.game.patch.GameTransformer;
 import net.fabricmc.loader.impl.launch.FabricLauncher;
 import net.fabricmc.loader.impl.metadata.BuiltinModMetadata;
 import net.fabricmc.loader.impl.util.Arguments;
-import net.fabricmc.loader.impl.util.UrlUtil;
 import net.fabricmc.loader.impl.util.log.Log;
 import net.fabricmc.loader.impl.util.log.LogCategory;
 import org.eu.hanana.reimu.hnn.neoloader.app.AppLibrary;
-import org.eu.hanana.reimu.hnnapp.Utils;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URL;
@@ -30,7 +26,7 @@ public class Provider implements GameProvider {
     public Path app_jar;
     public Arguments arguments;
     private static Provider Instance;
-
+    private static final Set<BuiltinTransform> TRANSFORM_WIDENALL_STRIPENV_CLASSTWEAKS = EnumSet.of(BuiltinTransform.WIDEN_ALL_PACKAGE_ACCESS, BuiltinTransform.STRIP_ENVIRONMENT, BuiltinTransform.CLASS_TWEAKS);
     public static Provider getInstance() {
         return Instance;
     }
@@ -79,13 +75,13 @@ public class Provider implements GameProvider {
     }
 
     @Override
-    public boolean isObfuscated() {
-        return false;
+    public boolean requiresUrlClassLoader() {
+        return true;
     }
 
     @Override
-    public boolean requiresUrlClassLoader() {
-        return true;
+    public Set<BuiltinTransform> getBuiltinTransforms(String s) {
+        return TRANSFORM_WIDENALL_STRIPENV_CLASSTWEAKS;
     }
 
     @Override
@@ -139,7 +135,17 @@ public class Provider implements GameProvider {
             launcher.setValidParentClassPath(libraryPathList);
              */
             LibClassifier<AppLibrary> classifier = new LibClassifier<>(AppLibrary.class, launcher.getEnvironmentType(), this);
-            classifier.process(launcher.getClassPath());
+            var cpl = new ArrayList<>(launcher.getClassPath());
+            var cplD = new ArrayList<Path>();
+            for (Path path : cpl) {
+                if (!Files.isDirectory(path)){
+                    if (!path.toFile().getName().endsWith(".jar")) {
+                        cplD.add(path);
+                    }
+                }
+            }
+            cpl.removeAll(cplD);
+            classifier.process(cpl);
             var exMods = arguments.getOrDefault("library-path", null);
             if (exMods != null) {
                 String[] s = exMods.split(";");
@@ -225,5 +231,10 @@ public class Provider implements GameProvider {
     @Override
     public String[] getLaunchArguments(boolean sanitize) {
         return arguments.toArray();
+    }
+
+    @Override
+    public boolean hasAwtSupport() {
+        return GameProvider.super.hasAwtSupport();
     }
 }
