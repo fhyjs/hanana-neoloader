@@ -168,15 +168,27 @@ public class Provider implements GameProvider {
 
             // 被 AppLibrary 认出来的日志库(gson/log4j/slf4j)不会进 unmatchedOrigins, 这里不补一手
             // 就谁都不加, game 侧(hnnapp 的 Utils)加载时抛 "hasn't been exposed to the game"。
-            // fabric 官方 MinecraftGameProvider 用 logJars 收集后显式 addToClassPath, 照做。
+            // 分支与 fabric 官方 MinecraftGameProvider 的 logJars / miscGameLibraries 对齐:
+            //   hasLogLib    -> logJars,            game 侧靠这套日志实现
+            //   !hasLogLib   -> miscLogLibs,        只认出来半套(缺 api 或 core)时也别丢, 照样塞进去
             var logJars = new ArrayList<Path>();
+            var miscLogLibs = new ArrayList<Path>();
             for (AppLibrary lib : AppLibrary.LOGGING) {
                 Path origin = classifier.getOrigin(lib);
-                if (origin != null && !logJars.contains(origin)) logJars.add(origin);
+                if (origin == null) continue;
+                if (hasLogLib) {
+                    if (!logJars.contains(origin)) logJars.add(origin);
+                } else if (!miscLogLibs.contains(origin)) {
+                    miscLogLibs.add(origin);
+                }
             }
             for (Path jar : logJars) {
                 launcher.addToClassPath(jar);
                 Log.debug(LogCategory.GAME_PROVIDER, "logger lib to game classpath: " + jar);
+            }
+            for (Path jar : miscLogLibs) {
+                launcher.addToClassPath(jar);
+                Log.debug(LogCategory.GAME_PROVIDER, "misc logger lib to game classpath: " + jar);
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
