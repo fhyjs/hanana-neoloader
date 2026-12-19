@@ -178,7 +178,9 @@ public class Provider implements GameProvider {
                 if (origin == null) continue;
                 if (hasLogLib) {
                     if (!logJars.contains(origin)) logJars.add(origin);
-                } else if (!miscLogLibs.contains(origin)) {
+                } else if (!origin.equals(app_jar) && !miscLogLibs.contains(origin)) {
+                    // 官方这里是 !gameJars.contains(path): 已经是游戏本体的 jar 不重复加。
+                    // neoloader 只有一个 game jar, 对应 app_jar。
                     miscLogLibs.add(origin);
                 }
             }
