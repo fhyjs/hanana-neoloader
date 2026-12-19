@@ -15,6 +15,9 @@ repositories {
     }
     mavenCentral()
     maven {
+        url 'https://maven.hanana2.link:2053/releases'
+    }
+    maven {
         url "https://maven.fabricmc.net/"
     }
 }
@@ -27,8 +30,8 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
 
     implementation group: 'org.jetbrains', name: 'intellij-fernflower', version: '1.2.1.16'
-    implementation group: 'net.fabricmc', name: 'fabric-loader', version: '0.17.2'
-    compileOnly(files("D:\\proj\\hanana_app\\build\\libs\\hanana_app-1.0-SNAPSHOT-all.jar"))
+    implementation group: 'net.fabricmc', name: 'fabric-loader', version: '0.20.1'
+    compileOnly 'org.eu.hanana.reimu.hnnapp:app:1.0.6'
 
 //mixin requirements:
     implementation("net.fabricmc:sponge-mixin:0.16.4+mixin.0.8.7"){
