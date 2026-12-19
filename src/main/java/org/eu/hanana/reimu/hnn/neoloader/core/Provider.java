@@ -145,18 +145,6 @@ public class Provider implements GameProvider {
                 }
             }
             cpl.removeAll(cplD);
-            // 这些 jar 一旦被 LibClassifier 判为 system library, 就会被 setValidParentClassPath
-            // 藏进 parent 白名单, game 侧(hnnapp 的 Utils)加载时抛 "hasn't been exposed to the game"。
-            // 发布的是自带依赖的 fat 包所以看不出来, 换成瘦 game 包 + libs 就会炸。
-            var gameExposed = new ArrayList<Path>();
-            cpl.removeIf(p -> {
-                String n = p.getFileName().toString();
-                if (n.contains("log4j") || n.contains("slf4j") || n.contains("gson")) {
-                    gameExposed.add(p);
-                    return true;
-                }
-                return false;
-            });
             classifier.process(cpl);
             var exMods = arguments.getOrDefault("library-path", null);
             if (exMods != null) {
@@ -177,9 +165,18 @@ public class Provider implements GameProvider {
             for (Path unmatchedOrigin : unmatchedOrigins) {
                 launcher.addToClassPath(unmatchedOrigin);
             }
-            for (Path p : gameExposed) {
-                launcher.addToClassPath(p);
-                Log.debug(LogCategory.GAME_PROVIDER, "exposed to game: " + p);
+
+            // 被 AppLibrary 认出来的日志库(gson/log4j/slf4j)不会进 unmatchedOrigins, 这里不补一手
+            // 就谁都不加, game 侧(hnnapp 的 Utils)加载时抛 "hasn't been exposed to the game"。
+            // fabric 官方 MinecraftGameProvider 用 logJars 收集后显式 addToClassPath, 照做。
+            var logJars = new ArrayList<Path>();
+            for (AppLibrary lib : AppLibrary.LOGGING) {
+                Path origin = classifier.getOrigin(lib);
+                if (origin != null && !logJars.contains(origin)) logJars.add(origin);
+            }
+            for (Path jar : logJars) {
+                launcher.addToClassPath(jar);
+                Log.debug(LogCategory.GAME_PROVIDER, "logger lib to game classpath: " + jar);
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
